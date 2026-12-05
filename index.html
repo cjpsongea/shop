@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#8E1B1F" />
+<script>try{var t=localStorage.getItem('cjp_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <title>CJP — Chriz Jaal Park Company Ltd</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,23 +12,32 @@
 <style>
   :root{
     --bg:#F4F1EF;
+    --bg-rgb:244,241,239;
     --panel:#FFFFFF;
     --ink:#241819;
+    --ink-rgb:36,24,25;
     --ink-soft:#6E5F5F;
     --accent:#8E1B1F;
+    --accent-rgb:142,27,31;
     --accent-dark:#5E0F12;
+    --accent-dark-rgb:94,15,18;
+    --accent-mid:#A8474A;
+    --accent-light:#B85A5D;
     --accent-soft:#F8EBEB;
+    --alt:#3F7D52;
+    --alt-soft:#E9F2EC;
     --steel:#3C4E5E;
     --leaf:#3F7D52;
     --leaf-soft:#E9F2EC;
     --line:#E3DCDA;
+    --line-strong:#DDD3D1;
     --danger:#B3312C;
     --radius:12px;
-    --shadow:0 1px 2px rgba(36,24,25,.05), 0 8px 24px rgba(36,24,25,.06);
+    --shadow:0 1px 2px rgba(var(--ink-rgb),.05), 0 8px 24px rgba(var(--ink-rgb),.06);
     /* smart background: these three are re-written by the clock */
     --sky-1:#F4F1EF;
     --sky-2:#EFE7E6;
-    --glow:rgba(142,27,31,.16);
+    --glow:rgba(var(--accent-rgb),.16);
     font-size:16px;
   }
   *{ box-sizing:border-box; }
@@ -45,6 +55,70 @@
   h1,h2,h3,.brand{ font-family:'Archivo','Inter',sans-serif; letter-spacing:-0.015em; }
   :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
+
+  /* ================= colour themes ================= */
+  :root[data-theme="pasture"]{
+    --bg:#F1F4F0; --bg-rgb:241,244,240; --ink:#17211B; --ink-rgb:23,33,27; --ink-soft:#5A6A60;
+    --accent:#2F6B45; --accent-rgb:47,107,69; --accent-dark:#1B4029; --accent-dark-rgb:27,64,41;
+    --accent-mid:#4C8A63; --accent-light:#6FA684; --accent-soft:#E7F1EA;
+    --alt:#A9741B; --alt-soft:#F6EEDB; --line:#DAE2DC; --line-strong:#CFD9D2;
+  }
+  :root[data-theme="lake"]{
+    --bg:#F0F3F6; --bg-rgb:240,243,246; --ink:#16202A; --ink-rgb:22,32,42; --ink-soft:#5B6773;
+    --accent:#1F5F8B; --accent-rgb:31,95,139; --accent-dark:#113C5A; --accent-dark-rgb:17,60,90;
+    --accent-mid:#3F7FA8; --accent-light:#6A9FC0; --accent-soft:#E6EFF6;
+    --alt:#3F7D52; --alt-soft:#E9F2EC; --line:#D9E0E7; --line-strong:#CDD6DE;
+  }
+  :root[data-theme="mango"]{
+    --bg:#F6F1EA; --bg-rgb:246,241,234; --ink:#26190F; --ink-rgb:38,25,15; --ink-soft:#705E4E;
+    --accent:#B4520F; --accent-rgb:180,82,15; --accent-dark:#7A3406; --accent-dark-rgb:122,52,6;
+    --accent-mid:#CC6E2E; --accent-light:#DE9058; --accent-soft:#FBEEE2;
+    --alt:#2F6B8F; --alt-soft:#E5EEF4; --line:#E6DCCF; --line-strong:#DFD2C2;
+  }
+  :root[data-theme="plum"]{
+    --bg:#F4F0F5; --bg-rgb:244,240,245; --ink:#1F1521; --ink-rgb:31,21,33; --ink-soft:#675C69;
+    --accent:#6A2C70; --accent-rgb:106,44,112; --accent-dark:#431A48; --accent-dark-rgb:67,26,72;
+    --accent-mid:#8A4E90; --accent-light:#A873AE; --accent-soft:#F3E9F4;
+    --alt:#3F7D52; --alt-soft:#E9F2EC; --line:#E1D9E3; --line-strong:#D8CEDB;
+  }
+
+  .themes{ display:flex; align-items:center; gap:11px; }
+  .themes-label{ font-size:.76rem; font-weight:500; color:var(--ink-soft); }
+  .swatches{ display:flex; gap:8px; }
+  .swatch{
+    all:unset; box-sizing:border-box; cursor:pointer; width:24px; height:24px; border-radius:50%;
+    background:var(--sw); border:2px solid #fff; box-shadow:0 0 0 1px var(--line-strong);
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .swatch:hover{ transform:scale(1.1); }
+  .swatch[aria-pressed="true"]{ box-shadow:0 0 0 2px var(--sw); }
+  .swatch:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  @media (max-width:560px){ .swatch{ width:30px; height:30px; } .swatches{ gap:10px; } }
+  @media (prefers-reduced-motion: reduce){ .swatch{ transition:none; } .swatch:hover{ transform:none; } }
+
+
+  /* ================= developer notice / access control ================= */
+  .developer-scroll-btn{width:100%;margin:10px 0 12px;font-weight:800;}
+.developer-panel{ margin-top:16px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+  .dev-badge{display:inline-block;padding:7px 10px;border-radius:999px;background:#111827;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;margin-bottom:10px}
+  .developer-panel h4{ margin:0 0 5px; font-family:'Archivo',sans-serif; font-size:1.05rem; }
+  .developer-panel textarea{ min-height:92px; resize:vertical; line-height:1.45; }
+
+  .developer-panel h4{ margin:0 0 5px; font-family:'Archivo',sans-serif; font-size:1rem; }
+  .developer-panel .dev-sub{ margin:0 0 13px; color:var(--ink-soft); font-size:.78rem; line-height:1.45; }
+  .developer-grid{ display:grid; grid-template-columns:1fr 130px; gap:10px; }
+  .developer-grid .field{ margin-bottom:0; }
+  .developer-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .public-notice{ margin:0 0 14px; padding:13px 14px; border-radius:11px; border:1px solid #f0d49a; background:#fff8e8; color:#6b4a12; display:none; }
+  .public-notice.show{ display:block; }
+  .public-notice strong{ display:block; margin-bottom:4px; color:#4f370d; }
+  .public-notice .notice-time{ font-size:.76rem; margin-top:7px; opacity:.85; }
+  .access-locked{ display:none; margin:14px 0; padding:15px; border-radius:12px; background:#fbe9e8; border:1px solid #e9c1be; color:var(--danger); }
+  .access-locked.show{ display:block; }
+  .access-locked strong{ display:block; margin-bottom:4px; }
+  .dev-status{ font-size:.78rem; color:var(--ink-soft); margin-top:9px; min-height:1em; }
+  @media (max-width:560px){ .developer-grid{ grid-template-columns:1fr; } }
+
   /* ================= smart background ================= */
   .bg{ position:fixed; inset:0; z-index:-2; background:linear-gradient(170deg, var(--sky-1) 0%, var(--sky-2) 100%); transition:background 1.2s ease; }
   .bg-photo{
@@ -52,7 +126,7 @@
     opacity:0; transition:opacity .6s ease;
   }
   .bg-photo.on{ opacity:.35; }
-  .bg-veil{ position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(244,241,239,.55), rgba(244,241,239,.88)); display:none; }
+  .bg-veil{ position:fixed; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(var(--bg-rgb),.55), rgba(var(--bg-rgb),.88)); display:none; }
   .bg-veil.on{ display:block; }
   .blob{
     position:fixed; z-index:-2; border-radius:50%; filter:blur(70px); opacity:.55;
@@ -73,10 +147,10 @@
   /* ---- Company header: identical to the retail & wholesale screens ---- */
   .site-header{
     position:relative; overflow:hidden;
-    background:linear-gradient(115deg, var(--accent-dark) 0%, var(--accent) 62%, #A8474A 100%);
+    background:linear-gradient(115deg, var(--accent-dark) 0%, var(--accent) 62%, var(--accent-mid) 100%);
     border-radius:14px; padding:20px 22px; margin-bottom:22px;
     display:flex; align-items:center; gap:18px;
-    color:#fff; box-shadow:0 8px 22px rgba(94,15,18,.18);
+    color:#fff; box-shadow:0 8px 22px rgba(var(--accent-dark-rgb),.18);
   }
   .site-header::after{
     content:''; position:absolute; right:-60px; top:-70px; width:240px; height:240px;
@@ -142,18 +216,18 @@
   /* ================= cards ================= */
   .card-panel{
     background:var(--panel); border:1px solid var(--line); border-radius:16px;
-    padding:22px 22px 20px; box-shadow:0 14px 40px rgba(36,24,25,.10);
+    padding:22px 22px 20px; box-shadow:0 14px 40px rgba(var(--ink-rgb),.10);
     position:sticky; top:22px;
   }
   .card-panel h3{ margin:0 0 4px; font-size:1.12rem; }
   .card-panel .sub{ display:block; font-size:.82rem; color:var(--ink-soft); margin-bottom:16px; line-height:1.5; }
   .field{ display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
   .field label{ font-size:0.82rem; color:var(--ink-soft); }
-  input, select{
+  input, select, textarea{
     font-family:inherit; font-size:0.95rem; padding:10px 11px; width:100%;
     border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink);
   }
-  input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  input:focus, select:focus, textarea:focus{ outline:2px solid var(--accent); outline-offset:1px; }
   .pw-wrap{ position:relative; }
   .pw-wrap input{ padding-right:62px; }
   .pw-toggle{
@@ -161,7 +235,7 @@
     font-size:0.78rem; font-weight:600; color:var(--accent); padding:4px 6px; border-radius:6px;
   }
   .btn{
-    all:unset; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px;
     padding:11px 18px; border-radius:9px; font-weight:600; font-size:0.92rem; text-align:center;
   }
   .btn-primary{ background:var(--accent); color:#fff; width:100%; margin-top:4px; }
@@ -194,7 +268,7 @@
     width:38px; height:38px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
     background:var(--accent-soft); color:var(--accent-dark); font-family:'Archivo',sans-serif; font-weight:700; font-size:.82rem;
   }
-  .shop .mark.w{ background:var(--leaf-soft); color:var(--leaf); }
+  .shop .mark.w{ background:var(--alt-soft); color:var(--alt); }
   .shop b{ display:block; font-size:.95rem; }
   .shop small{ color:var(--ink-soft); font-size:.78rem; }
   .shop.off{ opacity:.55; pointer-events:none; }
@@ -266,7 +340,7 @@
     .wrap{ max-width:1320px; padding:28px 30px 0; }
     .site-header{
       min-height:112px; padding:22px 28px; border-radius:20px; margin-bottom:28px;
-      gap:22px; box-shadow:0 16px 36px rgba(94,15,18,.16);
+      gap:22px; box-shadow:0 16px 36px rgba(var(--accent-dark-rgb),.16);
     }
     .logo-tile{ width:86px; height:86px; border-radius:20px; }
     .header-main h1{ font-size:1.72rem; }
@@ -287,7 +361,7 @@
 
     .hero-gallery{
       height:535px; margin-top:20px; border-radius:24px;
-      box-shadow:0 24px 60px rgba(36,24,25,.16), 0 3px 10px rgba(36,24,25,.08);
+      box-shadow:0 24px 60px rgba(var(--ink-rgb),.16), 0 3px 10px rgba(var(--ink-rgb),.08);
       border:1px solid rgba(255,255,255,.8);
     }
     .gallery-slide img{ object-position:center; }
@@ -308,13 +382,13 @@
       position:sticky; top:24px; padding:28px 26px 24px;
       border-radius:22px;
       background:linear-gradient(180deg,#fff 0%,#fffdfd 100%);
-      border:1px solid rgba(142,27,31,.12);
-      box-shadow:0 24px 60px rgba(36,24,25,.14), 0 3px 10px rgba(36,24,25,.05);
+      border:1px solid rgba(var(--accent-rgb),.12);
+      box-shadow:0 24px 60px rgba(var(--ink-rgb),.14), 0 3px 10px rgba(var(--ink-rgb),.05);
       overflow:hidden;
     }
     .card-panel::before{
       content:''; position:absolute; left:0; right:0; top:0; height:5px;
-      background:linear-gradient(90deg,var(--accent-dark),var(--accent),#B85A5D);
+      background:linear-gradient(90deg,var(--accent-dark),var(--accent),var(--accent-light));
     }
     .card-panel h3{ font-size:1.35rem; margin-bottom:6px; }
     .card-panel .sub{ font-size:.8rem; margin-bottom:20px; max-width:32ch; }
@@ -322,22 +396,22 @@
     .field label{ font-size:.78rem; font-weight:600; }
     input, select{
       min-height:46px; padding:11px 13px; border-radius:11px;
-      background:#FBFAFA; border-color:#DDD3D1;
+      background:color-mix(in srgb, var(--bg) 35%, #fff); border-color:var(--line-strong);
       transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
     }
     input:focus, select:focus{
       outline:none; border-color:var(--accent);
-      box-shadow:0 0 0 4px rgba(142,27,31,.10); background:#fff;
+      box-shadow:0 0 0 4px rgba(var(--accent-rgb),.10); background:#fff;
     }
     .btn-primary{
       min-height:48px; margin-top:6px; border-radius:11px;
-      box-shadow:0 9px 20px rgba(142,27,31,.20);
+      box-shadow:0 9px 20px rgba(var(--accent-rgb),.20);
       transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
-    .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 12px 24px rgba(142,27,31,.24); }
+    .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 12px 24px rgba(var(--accent-rgb),.24); }
     .who{ padding:12px 13px; border-radius:12px; margin-bottom:14px; }
     .shop{ padding:14px 13px; border-radius:12px; margin-bottom:9px; }
-    .shop:hover{ transform:translateY(-1px); box-shadow:0 7px 18px rgba(36,24,25,.07); }
+    .shop:hover{ transform:translateY(-1px); box-shadow:0 7px 18px rgba(var(--ink-rgb),.07); }
 
     footer{ margin-top:46px; }
     .foot-in{ max-width:1320px; padding-left:30px; padding-right:30px; }
@@ -363,6 +437,130 @@
   @media (max-width:880px){
     .lead > aside{ padding-top:0; }
   }
+
+
+  /* ================= balanced desktop gallery + login ================= */
+  .lead-intro{
+    margin:0 0 18px;
+  }
+  .lead-intro .greet{ margin:0 0 7px; }
+  .lead-intro h2{ margin:0; font-size:1.72rem; line-height:1.18; max-width:25ch; }
+
+  @media (min-width:881px){
+    .lead-intro{ max-width:760px; }
+    .lead{
+      grid-template-columns:minmax(0,1fr) 380px;
+      gap:28px;
+      align-items:start;
+    }
+    .lead > aside{ padding-top:0; }
+    .hero-gallery{
+      height:440px;
+      margin-top:0;
+      border-radius:22px;
+    }
+    .card-panel{
+      min-height:440px;
+      height:440px;
+      padding:25px 24px 22px;
+      top:24px;
+    }
+  }
+
+  @media (min-width:1250px){
+    .lead{ grid-template-columns:minmax(0,1fr) 390px; gap:30px; }
+    .hero-gallery{ height:455px; }
+    .card-panel{ min-height:455px; height:455px; }
+  }
+
+  @media (min-width:1600px){
+    .lead{ grid-template-columns:minmax(0,1fr) 400px; gap:32px; }
+    .hero-gallery{ height:470px; }
+    .card-panel{ min-height:470px; height:470px; }
+    .lead-intro h2{ font-size:2rem; }
+  }
+
+  @media (max-width:880px){
+    .lead-intro{ margin-bottom:10px; }
+    .lead-intro h2{ font-size:1.45rem; }
+  }
+
+
+/* === CJP professional landing-page refinement === */
+body{line-height:1.5}
+.wrap{max-width:1240px}
+.site-header{box-shadow:0 10px 28px rgba(var(--accent-dark-rgb),.14)}
+.card-panel{box-shadow:0 8px 28px rgba(var(--ink-rgb),.08)}
+.shop{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.shop:hover{box-shadow:0 5px 16px rgba(var(--ink-rgb),.07)}
+input,select{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--accent-rgb),.09)}
+@media(max-width:760px){.wrap{padding:14px 14px 0}.lead{grid-template-columns:1fr}.card-panel{position:static}.hero-gallery{height:280px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* ================= responsive layout patch: desktop, tablet and phones ================= */
+html { width:100%; overflow-x:hidden; }
+body { width:100%; overflow-x:hidden; }
+.wrap { width:100%; min-width:0; }
+.lead, .lead > *, .header-main, .card-panel, .developer-panel,
+.developer-grid, .field, .shop { min-width:0; }
+.card-panel { height:auto !important; min-height:0 !important; overflow:visible; }
+.card-panel form, .card-panel .form-grid { min-width:0; }
+input, select, textarea, button, a { max-width:100%; }
+input, select, textarea { min-width:0; }
+.developer-panel { overflow-wrap:anywhere; }
+.developer-panel textarea { width:100%; max-width:100%; }
+.developer-grid { grid-template-columns:minmax(0,1fr) minmax(100px,130px); }
+.developer-actions > * { min-width:0; }
+.site-header { min-width:0; }
+.contact-strip { min-width:0; }
+.contact-strip a, .contact-strip span { white-space:normal; overflow-wrap:anywhere; }
+@media (max-width: 900px) {
+  .wrap { max-width:760px; padding:18px 18px 0; }
+  .lead { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .lead > aside { width:100%; }
+  .card-panel { position:static !important; order:0; }
+  .hero-gallery { height:clamp(240px,48vw,390px); }
+  .lead-intro { max-width:none; }
+}
+@media (max-width: 600px) {
+  .wrap { padding:12px 12px 0; }
+  .site-header { padding:14px; gap:10px; border-radius:12px; align-items:flex-start; }
+  .header-main h1 { font-size:clamp(1rem,5vw,1.2rem); overflow-wrap:anywhere; }
+  .header-main .tagline { font-size:.78rem; line-height:1.4; }
+  .logo-tile { width:52px; height:52px; border-radius:12px; }
+  .contact-strip { gap:6px; }
+  .contact-strip a, .contact-strip span { font-size:.72rem; padding:5px 8px; }
+  .lead h2, .lead-intro h2 { font-size:1.35rem; line-height:1.25; }
+  .lead .blurb { font-size:.88rem; line-height:1.55; }
+  .card-panel { padding:17px 15px; border-radius:13px; }
+  .card-panel h3 { font-size:1.05rem; }
+  .card-panel .sub { margin-bottom:12px; }
+  .developer-panel { padding:12px; margin-top:12px; }
+  .developer-grid { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .developer-actions { display:grid; grid-template-columns:1fr; }
+  .developer-actions .btn, .card-panel .btn { width:100%; box-sizing:border-box; }
+  .hero-gallery { height:250px; margin-top:14px; border-radius:14px; }
+  .gallery-slide figcaption { left:14px; right:14px; bottom:38px; font-size:1rem; }
+  .gallery-dots { left:14px; }
+  .foot-in { padding:15px 12px 20px; }
+  .foot-top { align-items:flex-start; }
+  .pills { gap:6px; }
+  .toast { left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); max-width:none; }
+}
+@media (max-width:360px) {
+  .site-header { flex-direction:column-reverse; }
+  .logo-tile { width:46px; height:46px; }
+  .contact-strip { align-items:stretch; }
+  .contact-strip a, .contact-strip span { max-width:100%; }
+  .card-panel { padding:14px 12px; }
+}
+@media (min-width: 901px) {
+  .wrap { max-width:1320px; }
+  .lead { grid-template-columns:minmax(0,1fr) minmax(320px,390px); gap:28px; }
+  .card-panel { position:sticky; top:22px; }
+}
 
 </style>
 </head>
@@ -392,13 +590,15 @@
     <input type="file" id="logoPicker" accept="image/*" />
   </header>
 
+  <div class="lead-intro">
+    <p class="greet" id="greeting">Welcome</p>
+    <h2>Everything your shop needs, in one place.</h2>
+  </div>
+
   <div class="lead">
 
-    <!-- ================= left: welcome + visual showcase ================= -->
+    <!-- ================= left: visual showcase ================= -->
     <section>
-      <p class="greet" id="greeting">Welcome</p>
-      <h2>    </h2>
-
       <div class="hero-gallery" aria-label="Chriz Jaal Park visual showcase">
         <div class="gallery-track">
           <figure class="gallery-slide active">
@@ -457,6 +657,16 @@
 
         <!-- STEP 2: choose a shop -->
         <div class="swap" id="stepChoose">
+
+          <div class="public-notice" id="publicNotice" role="status" aria-live="polite">
+            <strong id="publicNoticeTitle">System notice</strong>
+            <span id="publicNoticeText"></span>
+            <div class="notice-time" id="publicNoticeTime"></div>
+          </div>
+          <div class="access-locked" id="accessLocked" role="alert">
+            <strong>System access is temporarily locked.</strong>
+            <span id="accessLockedText">Please contact the developer to restore access.</span>
+          </div>
           <div class="who">
             <div class="avatar" id="userInitial">–</div>
             <div>
@@ -464,6 +674,36 @@
               <div class="meta" id="userAccess">Signed in</div>
             </div>
           </div>
+
+          <div class="developer-panel" id="developerPanel" hidden>
+            <div class="dev-badge">DEVELOPER MODE — LAMECK</div>
+            <h4>Send payment message &amp; set access time</h4>
+            <p class="dev-sub">Write the message other users will see, then choose how long they may continue using the system (minutes, hours, or days).</p>
+            <div class="field">
+              <label for="developerMessage">Message to users</label>
+              <textarea id="developerMessage" rows="4" placeholder="Please clear the outstanding development debt to continue using the system."></textarea>
+            </div>
+            <div class="developer-grid">
+              <div class="field">
+                <label for="developerDuration">Time limit</label>
+                <input id="developerDuration" type="number" min="1" step="1" placeholder="Example: 30" />
+              </div>
+              <div class="field">
+                <label for="developerUnit">Unit</label>
+                <select id="developerUnit">
+                  <option value="minutes" selected>Minutes</option>
+                  <option value="hours">Hours</option>
+                  <option value="days">Days</option>
+                </select>
+              </div>
+            </div>
+            <div class="developer-actions">
+              <button class="btn btn-primary" id="saveDeveloperNotice" type="button">Save message &amp; time</button>
+              <button class="btn btn-ghost" id="clearDeveloperNotice" type="button">Clear / unlock</button>
+            </div>
+            <div class="dev-status" id="developerStatus">Enter a message and time above.</div>
+          </div>
+
           <a class="shop" id="goRetail" href="#">
             <span class="mark">R</span>
             <span><b>Retail counter</b><small>Sell by the piece, daily takings</small></span>
@@ -474,6 +714,7 @@
             <span><b>Wholesale store</b><small>Sell by the case, bulk pricing</small></span>
             <span class="state" id="wholesaleState">ready</span>
           </a>
+
           <button class="btn-link" id="openPassword">Change my password</button><br>
           <button class="btn-link" id="signOutBtn">Sign out</button>
         </div>
@@ -512,6 +753,10 @@
         <div class="foot-clock" id="clock">--:--</div>
         <small id="clockDate">—</small>
       </div>
+      <div class="themes" role="group" aria-label="Colour theme">
+        <span class="themes-label" id="themeName">Theme</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
       <div class="pills">
         <span class="pill"><span class="dot wait" id="dotNet"></span><span id="netLabel">Checking connection</span></span>
         <span class="pill" id="sessionPill" hidden><span class="dot up"></span><span id="sessionLabel">Signed in</span></span>
@@ -539,13 +784,13 @@
 const SHOPS = {
   retail: {
     label: 'Retail counter',
-    page: 'CJP_Retail_Frontend_Updated.html',
-    url: 'https://script.google.com/macros/s/AKfycbyU4tbiT4kDraGhR7YPtShiFmlE34ZCKyLzNrh7VmRZvbX12l2KFWyq6fvpjmFQnLtz/exec'
+    page: '1.html',
+    url: 'https://script.google.com/macros/s/AKfycbz9UW5LQln-HFcY5bns1eVVobK_kZ0Des6QBkM0atmq4A9i4RbhBNceToP2Hy6s3hBJiw/exec'
   },
   wholesale: {
     label: 'Wholesale store',
-    page: 'CJP_Wholesale_Frontend_Updated.html',
-    url: 'https://script.google.com/macros/s/AKfycbz9Sy2vlNRnrOmB-ihh5fM-qX3mYmC2U4MWe4de9pvEI0jBrtzLSXcvJ3p33KNvoqJtrA/exec'
+    page: '2.html',
+    url: 'https://script.google.com/macros/s/AKfycbxHBJBuuQaj8wu0k_4rti5meikUzRdfpWaxqS9Wz79SwVaOZhGLWOaNMXwx7X4vGt4/exec'
   }
 };
 
@@ -664,13 +909,49 @@ async function post(shopKey, body){
   show(0); start();
 })();
 
+/* ======================= colour themes ======================= */
+const THEME_KEY = 'cjp_theme';
+const THEMES = [
+  { id:'maroon',  name:'Maroon',  color:'#8E1B1F' },
+  { id:'pasture', name:'Pasture', color:'#2F6B45' },
+  { id:'lake',    name:'Lake',    color:'#1F5F8B' },
+  { id:'mango',   name:'Mango',   color:'#B4520F' },
+  { id:'plum',    name:'Plum',    color:'#6A2C70' }
+];
+function applyTheme(id, announce){
+  const t = THEMES.find(x=>x.id===id) || THEMES[0];
+  if(t.id === 'maroon') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t.id);
+  try{ localStorage.setItem(THEME_KEY, t.id); }catch(e){}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', t.color);
+  $('themeName').textContent = 'Theme: ' + t.name;
+  document.querySelectorAll('.swatch').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.id === t.id)));
+  if(announce) showToast(t.name + ' theme applied.');
+}
+(function initThemes(){
+  const box = $('swatches');
+  THEMES.forEach(t=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'swatch'; b.dataset.id = t.id;
+    b.style.setProperty('--sw', t.color);
+    b.setAttribute('aria-label', t.name + ' theme');
+    b.title = t.name;
+    b.addEventListener('click', ()=> applyTheme(t.id, true));
+    box.appendChild(b);
+  });
+  let saved = null;
+  try{ saved = localStorage.getItem(THEME_KEY); }catch(e){}
+  applyTheme(saved || 'maroon', false);
+})();
+
 /* ======================= smart background ======================= */
-/* Palette follows the hour, so the screen matches the shop day.    */
+/* Palette follows the hour and blends with the chosen theme.       */
 const PALETTES = [
-  { from:5,  to:10, sky1:'#FBF3EC', sky2:'#F3E4DC', glow:'rgba(201,124,58,.20)',  word:'Good morning'   },
-  { from:10, to:16, sky1:'#F5F2F0', sky2:'#EAEFF3', glow:'rgba(60,78,94,.16)',    word:'Good afternoon' },
-  { from:16, to:19, sky1:'#F7EEEA', sky2:'#EFE0DE', glow:'rgba(142,27,31,.20)',   word:'Good evening'   },
-  { from:19, to:29, sky1:'#ECE8EC', sky2:'#DFDCE6', glow:'rgba(94,15,18,.22)',    word:'Good evening'   }
+  { from:5,  to:10, sky1:'color-mix(in srgb, var(--bg), #F2A65A 12%)', sky2:'color-mix(in srgb, var(--bg), #E8956A 22%)', glow:'rgba(var(--accent-rgb),.16)', word:'Good morning'   },
+  { from:10, to:16, sky1:'color-mix(in srgb, var(--bg), #FFFFFF 30%)', sky2:'color-mix(in srgb, var(--bg), #9DBBD6 22%)', glow:'rgba(var(--accent-rgb),.13)', word:'Good afternoon' },
+  { from:16, to:19, sky1:'color-mix(in srgb, var(--bg), var(--accent) 6%)', sky2:'color-mix(in srgb, var(--bg), var(--accent) 14%)', glow:'rgba(var(--accent-rgb),.20)', word:'Good evening' },
+  { from:19, to:29, sky1:'color-mix(in srgb, var(--bg), #5A5478 8%)', sky2:'color-mix(in srgb, var(--bg), #5A5478 18%)', glow:'rgba(var(--accent-dark-rgb),.22)', word:'Good evening' }
 ];
 function paletteFor(hour){
   const h = hour < 5 ? hour + 24 : hour;
@@ -755,6 +1036,163 @@ function checkServices(){ ping('retail'); ping('wholesale'); }
 checkServices();
 setInterval(checkServices, 120000);
 
+const DEVELOPER_NAME = 'lameck';
+const DEVELOPER_PHONE = '+255744065662';
+let developerAccessState = null;
+let developerAccessLoading = false;
+
+function isDeveloper(session){
+  return !!(session && session.staffName && String(session.staffName).trim().toLowerCase() === DEVELOPER_NAME);
+}
+function readAccessNotice(){ return developerAccessState || null; }
+function writeAccessNotice(v){ developerAccessState = v || null; }
+function removeAccessNotice(){ developerAccessState = null; }
+function formatDeadline(ts){
+  if(!ts) return 'No access deadline is set.';
+  return 'Access deadline: ' + new Date(ts).toLocaleString();
+}
+
+async function fetchDeveloperAccess(session){
+  if(!session || !session.tokens) return null;
+  if(developerAccessLoading) return developerAccessState;
+  developerAccessLoading = true;
+  try{
+    const keys = Object.keys(SHOPS).filter(k=>session.tokens[k]);
+    if(!keys.length) return null;
+    const results = await Promise.all(keys.map(async k=>{
+      try{
+        const r = await post(k, {action:'developerAccess', token:session.tokens[k]});
+        return r && r.ok ? r.data : null;
+      }catch(e){ return null; }
+    }));
+    const valid = results.filter(Boolean);
+    if(!valid.length) return developerAccessState;
+
+    // Fail closed: if either shop has an active/expired restriction, keep the
+    // most restrictive deadline and any available message. This prevents one
+    // backend being out of sync from accidentally reopening access.
+    const withExpiry = valid.filter(v=>Number(v.expiresAt)>0);
+    const expiresAt = withExpiry.length ? Math.min(...withExpiry.map(v=>Number(v.expiresAt))) : 0;
+    const source = valid.find(v=>v.message) || valid[0];
+    developerAccessState = {
+      message: source.message || '',
+      expiresAt,
+      updatedAt: Math.max(...valid.map(v=>Number(v.updatedAt)||0)),
+      updatedBy: source.updatedBy || '',
+      developerPhone: source.developerPhone || DEVELOPER_PHONE
+    };
+    return developerAccessState;
+  }finally{
+    developerAccessLoading = false;
+  }
+}
+
+function updatePublicAccessNotice(session){
+  const n = readAccessNotice();
+  const notice = $('publicNotice');
+  const locked = $('accessLocked');
+  const lockedText = $('accessLockedText');
+  const message = $('publicNoticeText');
+  const time = $('publicNoticeTime');
+  const expired = !!(n && n.expiresAt && Date.now() >= n.expiresAt);
+  const hasMessage = !!(n && n.message);
+  notice.classList.toggle('show', hasMessage);
+  if(hasMessage){
+    $('publicNoticeTitle').textContent = expired ? 'Payment / development notice — access expired' : 'Payment / development notice';
+    message.textContent = n.message;
+    time.textContent = expired
+      ? 'The time provided has ended. ' + formatDeadline(n.expiresAt)
+      : formatDeadline(n.expiresAt);
+  }
+  const dev = isDeveloper(session);
+  locked.classList.toggle('show', expired && !dev);
+  if(expired && !dev){
+    lockedText.textContent = (n?.message || 'System access has expired.') + ' Call developer ' + (n?.developerPhone || DEVELOPER_PHONE) + ' to restore access.';
+  }
+  [['retail','goRetail','retailState'],['wholesale','goWholesale','wholesaleState']].forEach(([k,linkId,stateId])=>{
+    const link=$(linkId), state=$(stateId);
+    const tokenOk=!!(session && session.tokens && session.tokens[k]);
+    const allowed = tokenOk && (!expired || dev);
+    link.classList.toggle('off', !allowed);
+    state.textContent = allowed ? 'open' : (expired ? 'locked' : 'unavailable');
+    link.setAttribute('aria-disabled', String(!allowed));
+  });
+  return expired;
+}
+
+async function refreshPublicAccessNotice(session){
+  await fetchDeveloperAccess(session);
+  return updatePublicAccessNotice(session);
+}
+
+const developerScrollBtn = $('developerScrollBtn');
+if(developerScrollBtn){ developerScrollBtn.addEventListener('click',()=>{ const panel=$('developerPanel'); if(panel){ panel.hidden=false; panel.scrollIntoView({behavior:'smooth',block:'start'}); } }); }
+async function loadDeveloperPanel(session){
+  const panel=$('developerPanel');
+  const scrollBtn=$('developerScrollBtn');
+  const dev=isDeveloper(session);
+  panel.hidden=!dev;
+  if(scrollBtn) scrollBtn.hidden=!dev;
+  panel.setAttribute('aria-hidden', String(!dev));
+  if(!dev) return;
+  await fetchDeveloperAccess(session);
+  const n=readAccessNotice();
+  $('developerMessage').value=n?.message || '';
+  $('developerDuration').value='';
+  $('developerUnit').value='minutes';
+  $('developerStatus').textContent=n ? ('Saved. ' + formatDeadline(n.expiresAt)) : 'No notice or time limit is currently saved.';
+}
+
+$('saveDeveloperNotice').addEventListener('click', async ()=>{
+  const session=getSession();
+  if(!isDeveloper(session)){ showToast('Developer access required.', true); return; }
+  const message=$('developerMessage').value.trim();
+  const amount=Number($('developerDuration').value);
+  const unit=$('developerUnit').value;
+  if(!message){ showToast('Enter a message for users.', true); return; }
+  if(!Number.isFinite(amount) || amount<=0){ showToast('Enter a time limit greater than zero.', true); return; }
+  const btn=$('saveDeveloperNotice');
+  btn.disabled=true;
+  try{
+    const keys=Object.keys(SHOPS).filter(k=>session.tokens[k]);
+    const results=await Promise.all(keys.map(async k=>{
+      try{return await post(k,{action:'saveDeveloperAccess',token:session.tokens[k],message,duration:amount,unit});}
+      catch(e){return {ok:false,error:'offline'};}
+    }));
+    if(!results.length || results.some(r=>!r || !r.ok)){
+      showToast('The developer setting was not saved to all shop backends. Check internet and try again.', true);
+      return;
+    }
+    await refreshPublicAccessNotice(session);
+    const n=readAccessNotice();
+    $('developerStatus').textContent='Saved on both shop backends. ' + formatDeadline(n?.expiresAt);
+    showToast('Saved. Other users will see the payment message and will be locked when the selected time expires.');
+  }finally{ btn.disabled=false; }
+});
+
+$('clearDeveloperNotice').addEventListener('click', async ()=>{
+  const session=getSession();
+  if(!isDeveloper(session)){ showToast('Developer access required.', true); return; }
+  const btn=$('clearDeveloperNotice');
+  btn.disabled=true;
+  try{
+    const keys=Object.keys(SHOPS).filter(k=>session.tokens[k]);
+    const results=await Promise.all(keys.map(async k=>{
+      try{return await post(k,{action:'clearDeveloperAccess',token:session.tokens[k]});}
+      catch(e){return {ok:false,error:'offline'};}
+    }));
+    if(!results.length || results.some(r=>!r || !r.ok)){
+      showToast('Could not unlock all shop backends. Check internet and try again.', true);
+      return;
+    }
+    removeAccessNotice();
+    $('developerMessage').value=''; $('developerDuration').value='';
+    $('developerStatus').textContent='Notice and access limit cleared on both shop backends.';
+    updatePublicAccessNotice(session);
+    showToast('Developer notice cleared. Other users can sign in again.');
+  }finally{ btn.disabled=false; }
+});
+
 /* ======================= sign in (both shops at once) ======================= */
 $('pwToggle').addEventListener('click', ()=>{
   const i = $('staffPass'), b = $('pwToggle');
@@ -768,12 +1206,18 @@ $('staffPass').addEventListener('keydown', e=>{ if(e.key==='Enter') signIn(); })
 $('signInBtn').addEventListener('click', signIn);
 
 async function signIn(){
-  const name = $('staffUser').value.trim().toUpperCase();
+  /* Username must be exactly: first letter uppercase, all remaining letters lowercase.
+     Example: Udidi = valid; udidi / UDIDI / UDiDi = invalid. */
+  const name = $('staffUser').value.trim();
+  $('staffUser').value = name;
   const pass = $('staffPass').value;
   const note = $('loginNote');
   note.className = 'form-note';
-  if(!name){ note.textContent = 'Enter your username to continue.'; return; }
-  if(!pass){ note.textContent = 'Enter your password to continue.'; return; }
+
+  if(!name || !pass || !/^[A-Z][a-z]*$/.test(name)){
+    note.textContent = 'Incorrect login';
+    return;
+  }
 
   const btn = $('signInBtn');
   btn.setAttribute('disabled',''); btn.textContent = 'Signing in…';
@@ -826,6 +1270,13 @@ function enterChooser(session){
 
   $('sessionPill').hidden = false;
   $('sessionLabel').textContent = 'Signed in as ' + session.staffName;
+  loadDeveloperPanel(session);
+  if(isDeveloper(session)) showToast('Developer mode active: message and time controls are shown below your name.');
+  updatePublicAccessNotice(session);
+  refreshPublicAccessNotice(session).then(()=>{
+    const expired = updatePublicAccessNotice(session);
+    if(expired && !isDeveloper(session)) lockOutExpiredSession(session);
+  });
   applyBackground();
   step('stepChoose');
 }
@@ -839,6 +1290,43 @@ $('signOutBtn').addEventListener('click', ()=>{
   step('stepLogin');
   showToast('Signed out.');
 });
+
+function lockOutExpiredSession(session){
+  if(isDeveloper(session)) return;
+  clearSession();
+  $('sessionPill').hidden=true;
+  $('staffUser').value='';
+  $('staffPass').value='';
+  step('stepLogin');
+  showToast('Time limit ended. Call developer ' + DEVELOPER_PHONE + ' to restore access.', true);
+}
+['goRetail','goWholesale'].forEach(id=>{
+  $(id).addEventListener('click', async e=>{
+    const s=getSession();
+    if(!s) return;
+    const expired=updatePublicAccessNotice(s);
+    if(expired && !isDeveloper(s)){
+      e.preventDefault();
+      await refreshPublicAccessNotice(s);
+      updatePublicAccessNotice(s);
+      showToast('System access has expired. Call developer ' + DEVELOPER_PHONE + '.', true);
+    }
+  });
+});
+let accessRefreshCounter=0;
+setInterval(async ()=>{
+  const s=getSession();
+  if(!s || !hasAnyToken(s)) return;
+  accessRefreshCounter++;
+  const expired=updatePublicAccessNotice(s);
+  if(expired && !isDeveloper(s)) lockOutExpiredSession(s);
+  // Refresh from Google Sheets regularly so changes made from another device
+  // reach this device without relying on localStorage.
+  if(accessRefreshCounter % 10 === 0){
+    const live=await refreshPublicAccessNotice(s);
+    if(live && !isDeveloper(s)) lockOutExpiredSession(s);
+  }
+}, 1000);
 
 $('openPassword').addEventListener('click', ()=> openPassword());
 $('footPassword').addEventListener('click', e=>{ e.preventDefault(); openPassword(); });
